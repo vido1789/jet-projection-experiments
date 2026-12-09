@@ -1,0 +1,260 @@
+{
+  "schema": "improvement_v2_utility_configuration_fragment_v1",
+  "status": "prospective_fragment_not_frozen",
+  "training_seeds": [
+    61101,
+    61202,
+    61303,
+    61404,
+    61505
+  ],
+  "classifier_seeds": [
+    7101,
+    7202,
+    7303
+  ],
+  "real_training": {
+    "train_path": "data/processed/improvement_v2_train32768_val16384_20261111/train.npz",
+    "train_sha256": "9f90f9625fca8e437498ca4b945e7920dfb252892734974079520d6a53565279",
+    "validation_path": "data/processed/improvement_v2_train32768_val16384_20261111/validation.npz",
+    "validation_sha256": "5dd5ba7018fe33a4216a3fa9b187d5f3929c09fa8421332c664438e64b0e614b"
+  },
+  "utility": {
+    "runner_source": "scripts/improvement_v2_utility.py",
+    "orchestrator_source": "scripts/improvement_v2_utility_orchestrate.py",
+    "qualified_runner_sha256": "d2b528451c034e8edfad9a58b29c1ee21c00df0aee5286b568db3a54ecc136bb",
+    "manifest": "results/improvement_v2_confirmatory_20261111/utility/training_seal.json",
+    "architectures": [
+      "part",
+      "omnijet_full_tstr"
+    ],
+    "class_order": [
+      "g",
+      "q",
+      "t",
+      "w",
+      "z"
+    ],
+    "training_per_class": 1024,
+    "validation_per_class": 128,
+    "pool_per_class": 1280,
+    "selection_rule": "first1024accepted_of_fixed1280_in_order",
+    "source_validation_rule": "next128accepted_after_first1024_of_same_fixed1280; no replacement/refill/domain filter",
+    "real_source_selection_rule": "first eligible rows/class in declared TRAIN or VALIDATION original NPZ order; N30, pt>=0,abs(eta/phi)<=1,abs(retained_energy-1)<=.025; no projection",
+    "source_fit_policy": "Every normalizer/tokenizer/AR/classifier belongs only to its assigned source TRAIN; source validation never fits transforms or weights and selects trained AR/head checkpoints only; TRTR shared across generator seeds at fixed classifier seed.",
+    "components": {
+      "part": [
+        "normalizer",
+        "classifier"
+      ],
+      "omnijet_full_tstr": [
+        "normalizer",
+        "tokenizer",
+        "autoregressive",
+        "classifier"
+      ]
+    },
+    "threads": 4,
+    "common_training": {
+      "batch_size": 64,
+      "lr": 0.001
+    },
+    "part": {
+      "profile": "pilot",
+      "epochs": 20,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "selection": "best_source_validation",
+      "neural_stabilizers": {
+        "pair_feature_log_epsilon": 1e-8,
+        "rapidity_denominator_floor": 1e-20,
+        "physical_four_vectors_modified": false,
+        "mask_inferred_from_pt": false,
+        "implementation": "Pinned weaver pairwise_lv_fts_pp/to_ptrapphim; same constants for all sources."
+      },
+      "optimizer_contract": {
+        "name": "AdamW",
+        "lr": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-8,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true
+      },
+      "gradient_clip": 5,
+      "architecture_specification": {
+        "input_dim": 3,
+        "num_classes": 5,
+        "pair_input_dim": 4,
+        "use_pre_activation_pair": false,
+        "fc_params": [],
+        "activation": "gelu",
+        "version": 1,
+        "trim": false,
+        "for_inference": false,
+        "use_amp": false,
+        "cls_block_params": {
+          "dropout": 0,
+          "attn_dropout": 0,
+          "activation_dropout": 0
+        },
+        "embed_dims": [
+          64,
+          128,
+          64
+        ],
+        "pair_embed_dims": [
+          32,
+          32,
+          32
+        ],
+        "num_heads": 4,
+        "num_layers": 4,
+        "num_cls_layers": 1
+      }
+    },
+    "omnijet": {
+      "tokenizer": {
+        "input_dim": 3,
+        "latent_dim": 8,
+        "hidden_dim": 32,
+        "num_heads": 4,
+        "num_blocks": 2,
+        "vq_kwargs": {
+          "num_codes": 256,
+          "beta": 0.9,
+          "kmeans_init": false,
+          "norm": null,
+          "cb_norm": null,
+          "affine_lr": 0,
+          "sync_nu": 1,
+          "replace_freq": 20,
+          "dim": -1
+        }
+      },
+      "backbone": {
+        "embedding_dim": 32,
+        "attention_dropout": 0.1,
+        "vocab_size": 258,
+        "max_sequence_len": 32,
+        "n_GPT_blocks": 2,
+        "n_heads": 4,
+        "verbosity": false,
+        "return_embeddings": true
+      },
+      "alpha": 5,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "tokenizer_epochs": 80,
+      "autoregressive_epochs": 20,
+      "classifier_epochs": 20,
+      "selection": "best_source_validation",
+      "feature_adapter": {
+        "name": "train_rms_log1p_v1",
+        "pt_scale": "rms_active_train",
+        "variance_floor": 1e-8,
+        "negative_pt_policy": "terminal_failure"
+      },
+      "tokenizer_selection": "fixed_final_epoch",
+      "tokenizer_initialization": {
+        "algorithm": "train-only sklearn.KMeans k-means++",
+        "source_jet_subset": 256,
+        "source_latent_cap": 8192,
+        "n_init": 1,
+        "max_iter": 50,
+        "seed": "classifier_seed+1000000"
+      },
+      "stage_seeds": {
+        "tokenizer": "classifier_seed+1000000",
+        "autoregressive": "classifier_seed+2000000",
+        "classifier": "classifier_seed"
+      },
+      "optimizer_contract": {
+        "name": "AdamW",
+        "lr": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-8,
+        "weight_decay": 0.01,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true
+      },
+      "gradient_clip": 5
+    },
+    "checkpoint_selection": {
+      "tokenizer": "final epoch80 (fixed); no low-initial-loss selection",
+      "autoregressive": "minimum source-validation NLL over trained epochs1..20; earliest tie",
+      "classifier": "minimum source-validation CE over trained epochs1..20; earliest tie"
+    },
+    "representation_contract": "Omni: stable descending pT with authoritative masks; raw log1p(pt/rms_active_assigned_TRAIN), eta and wrapped phi; feature means/std only assigned TRAIN, std floor1e-8; zeros retained; any negative/nonfinite active pT fails the entire pipeline. ParT: own source TRAIN standardization and unmodified physical p4, pinned common neural floors.",
+    "u_raw_diagnostics": {
+      "included_in96": false,
+      "classification_fitting": false,
+      "diagnostics_per_generator_seed": true,
+      "negative_values_or_failed_domain_retained": true,
+      "no_abs_clipping_or_filtering": true
+    },
+    "statistics": {
+      "primary_metric": "macro_ovr_auc",
+      "primary_confidence": 0.975,
+      "primary_architectures": 2,
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 2911,
+      "resampling": "Independent crossed generator and classifier level resamples; one within-class test-row resample shared by all models/architectures; never refit or resample generated train rows.",
+      "missing_cell_policy": "entire affected architecture primary ineligible; no successful-cell subset inference",
+      "interval_type": "nominal percentile; coverage not established by five generators and three classifier seeds"
+    },
+    "resources": {
+      "physical_gpus": [
+        1,
+        2,
+        3
+      ],
+      "jobs_per_gpu": 2,
+      "maximum_active_pipelines": 6,
+      "cpu_threads_per_pipeline": 4,
+      "maximum_active_cpu_threads": 24,
+      "cpu_quota_percent_per_pipeline": 400,
+      "maximum_cpu_quota_equivalents": 24,
+      "blas_openmp_numexpr_threads_per_pipeline": 4,
+      "cuda_visible_devices_policy": "Captured NVML GPU UUID for each authorized physical GPU; internal device cuda:0",
+      "memory_max_bytes_per_pipeline": 12884901888,
+      "runtime_max_seconds_per_attempt": 1200,
+      "visible_cuda_device_per_worker": 0,
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "tf32": false,
+      "amp": false,
+      "shared_gpu_evidence": "results/improvement_v2_20261111/utility_gpu_profile2/resource_receipt.json",
+      "shared_gpu_comparison": "Observed two concurrent full workers versus twice one measured serial profile; distinct seeds; estimated ratio1.665, not a controlled paired speedup."
+    }
+  },
+  "integration_required_before_freeze": [
+    "comparison method IDs",
+    "utility.source_methods and utility.primary_sources from comparison",
+    "all five training/generation mappings",
+    "final manifest path if rebased",
+    "source_paths including this fragment and orchestrator",
+    "development regime12 and two development replicas decision"
+  ],
+  "optimizer_contract_note": "The recorded AdamW defaults and architecture specifications describe the pinned stable driver/profile; changing these metadata does not override unsupported driver arguments. Freeze must retain the measured contracts.",
+  "production_protocol_frozen": false,
+  "test_features_read": false
+}

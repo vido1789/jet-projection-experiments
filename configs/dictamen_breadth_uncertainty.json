@@ -1,0 +1,11 @@
+{
+  "purpose": "Exploratory uncertainty characterization requested after the point comparisons became known. It does not retrospectively replace the registered transfer criterion, broader comparisons or test reservations.",
+  "family": "Three percentage reductions in equal-class SW1 from share PD to share PS-A for E=0.90, 0.95 and 1.00. Two-sided nominal family level 95%, percentile intervals with tail 0.05/6 for each endpoint. Also retain unadjusted marginal percentile intervals and the six paired fit estimates.",
+  "replicates": 2999,
+  "fits": [241201,241202,241203,271401,271402,271403],
+  "regimes": ["e090","e095","e100"],
+  "seeds": {"fits": 273091,"generated": 273092,"reference": 273093},
+  "resampling": "With replacement resample six training initializations, the 256 attempts in each class and fit using the same multiplicities for every regime and both methods, and native reference rows stratified jointly by class and membership in the three fixed target bands. Reference multiplicities are common across arms and fits. Fixed overlap strata preserve each sample size and use a common multiplicity when a row is in more than one band. Class sizes remain fixed. A repeated fit shares the same within-fit row draw. Normalize, project and integrate the same empirical distributions on the same 64 directions and fitting-data scales as the original point estimate. Average distances equally over classes before computing each fit's ratio; then average the paired ratios using the resampled fit weights.",
+  "cost": "Use five CPU worker threads, one BLAS thread, no GPU. Keep fit-level and aggregate draws and empirical quantiles for the three already evaluated contrasts.",
+  "limitations": "New target validation rows are independent by native row only. No JetNet collision ID and only six shared-training-data fits; these nominal exploratory bootstrap intervals do not certify familywise coverage, new architectures, a test-set effect, or an advantage over the instantaneous control. Source data and hyperparameters remain fixed; there is no model refitting."
+}

@@ -1,0 +1,41 @@
+{
+  "registered_at_utc": "2026-11-25T16:06:02.954180+00:00",
+  "status": "Retrospective uncertainty analysis specified after observing clean-placement point estimates. Development only.",
+  "regimes": [
+    "e090",
+    "e100"
+  ],
+  "pairs": [
+    [
+      "CleanFull",
+      "PD"
+    ],
+    [
+      "CleanPulse",
+      "RELAX"
+    ]
+  ],
+  "denoisers": [
+    241201,
+    241202,
+    241203,
+    271401,
+    271402,
+    271403
+  ],
+  "reference": "Common physical development sample; within each class stratify native rows by two-bit membership of the \u00b10.025 energy bands around 0.90 and 1.00. Resample the observed row count of each represented membership stratum with replacement; use identical weights for all arms, fits and any populations sharing a row. Nonmember rows do not enter the estimand.",
+  "generated": "For each distinct denoiser and each class, resample the 256 original attempt keys with replacement. Apply the same count vector across the four methods and both energy regimes; repeated denoiser draws share this realization.",
+  "denoisers_resampling": "Resample six fitted denoisers with replacement, shared across all four contrasts.",
+  "estimator": "For each class, compute 64 empirical projected W1 with the row weights, training-only scales and original directions. Average the five classes before taking 100*(1-Dclean/Dnoisy) per fit and finally average the six fit effects. Negative indicates that clean placement increased D.",
+  "replicates": 2999,
+  "seeds": {
+    "reference": 352321,
+    "generated": 352337,
+    "fit": 352353
+  },
+  "intervals": "Two-sided paired percentile, nominal familywise 95% Bonferroni for exactly four placement contrasts: tails .05/(2*4)=.00625 in each direction; also report unadjusted .025/.975. No event-level inference or promotion.",
+  "known_prior_score_sha256": "f5528f11b013feaa58ca1f72c62100f9d894484e2cc66ffad18164d48bf4b758",
+  "prior_sampling_plan_sha256": "ecc865dba2fe8c2b76527a1432f6b61a831935f278d86540dd0dcd53bfa0070c",
+  "known_prior_readout_sha256": "526a885d260d8dc2c2c0aa17dcb0d9c92ad8bb47a2e30fe25a8b6341258be94f",
+  "verification": "Reconstruct all 240 contributing original class\u00d7denoiser\u00d7regime\u00d7arm cells from unweighted replicate. Verify each fit effect plus four means from original cell scores, check weighted Wasserstein on alternative implementation, recalculate final intervals from preserved draw arrays."
+}

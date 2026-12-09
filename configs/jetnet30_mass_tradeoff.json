@@ -1,0 +1,18 @@
+{
+  "purpose": "Development sensitivity analysis motivated by the marginal mass loss reported for the uniform PS-A pulse. The same previously inspected JetNet30 validation population will be reused. This study cannot promote a recipe or reopen a reference block.",
+  "seeds": [271401, 271402, 271403],
+  "noise_seed": 271419,
+  "attempts_per_class": 320,
+  "batch_size": 80,
+  "operator": "uniform energy simplex",
+  "settings_template": "runs/ps_gain_20261123/cap30/g241201/settings.json",
+  "settings_sha256": "55b8a5971a75e524ff8b13cb9a80af157f5169db842b42deee7c21bb57d8863c",
+  "training_scores_sha256": "26568968eca35d7dbeb09652840f9a1cc6f2f25380953362cd5dec3f072bb4fe",
+  "original_selection_sha256": "cabbfce211f0111d9ed8aba66c6ba4d03ad441bf062bd71256ffd373e2b3c8f1",
+  "adaptive_gains_sha256": "f53c862b766cce1a2c727ba13f17967cff8f23443d0ea54d31005a281211e78e",
+  "sampling_config_sha256": "f7fb9bdd11b110997563192959851df7d4fae0ee5ced00335c10f5a0983ebb14",
+  "within_best_training_sw1": 1.05,
+  "selection": "For each of PSA and RELAX separately, use exactly its 12 archived uniform schedules on the internal tuning sample. Keep schedules eligible under the historical rule and within 5 percent of the lowest training macro SW1. Minimize the highest of three training-fit macro mass W1 distances, then mean SW1, then schedule name. Freeze both choices before evaluating new denoisers.",
+  "comparators": "Uniform PD, Final, historical PS-A and RELAX at the original q3 pulse, and mass-prioritized PS-A and RELAX. Identical family and schedules need be sampled only once. Use a single frozen EMA network per seed, same class-band token and common attempts for all methods. Draw masks only from the native JetNet30 fit pool for the corresponding class-band token. Noise, masks and checkpoints are new across seeds. No reserved features.",
+  "metrics": "Equal-class SW1 with the historical training standardization and 64 directions, marginal mass W1, coverage, feasibility and exact duplicates. Report each paired seed and class. Assess whether the new PS-A improves upon the historical PS-A in mass, and whether it beats PD on joint shape in all class-fit cells and respects the original mass margin of 0.001 in each fit. Compare with Final and both RELAX controls. Descriptive only. Keep all failed results, with no further tuning on these outcomes."
+}

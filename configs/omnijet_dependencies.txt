@@ -1,0 +1,7 @@
+# Isolated optional display imports required by VQTorch (no torchpq/CUDA install).
+string-color==1.2.3
+columnar==1.4.1
+colorama==0.4.6
+toolz==1.1.0
+wcwidth==0.9.1
+setuptools==84.0.0

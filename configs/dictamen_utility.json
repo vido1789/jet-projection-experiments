@@ -1,0 +1,16 @@
+{
+  "name": "Matched pulse timing and transfer of classifier utility",
+  "status": "Development follow-up specified after the in-band Q2 study. No reserved features or public deposit.",
+  "generators": [271401, 271402, 271403],
+  "classifier_seeds": [7101, 7202, 7303],
+  "architectures": ["part", "omnijet"],
+  "new_sources": ["PSA_original", "RELAX_original", "Final"],
+  "archived_sources": ["PSA_mass", "RELAX_mass", "PD"],
+  "protocol": "Follow the source-specific fitting pipelines, hyperparameters, CPU execution and disjoint generated training/monitoring attempts (256/64 per class) of configs/jetnet30_mass_utility.json. Q3 is .3 at steps 51–75; Q2 at steps 26–50. All generated sources are the already archived equal-energy draws from the same three fresh denoisers. Reuse the 54 existing Q2, PD and Q2 RELAX models. Fit exactly 54 additional models, then evaluate all 108 on the same physical development IDs. Verify source identities, prior checkpoints and label/mask/donor pairing before fitting. No tuning on validation.",
+  "cohorts": ["band", "outside"],
+  "population": "Disjoint portions of the 10237 historical physical validation rows, split by |E30-1| <= .025 or its complement. Reuse all available rows in both groups. Synthetic training targets all have E30=1, so the complement measures transfer of classification, not generated energy fidelity.",
+  "pairs": [["PSA_original","PD"],["PSA_original","Final"],["PSA_original","RELAX_original"],["PSA_mass","PD"],["PSA_mass","Final"],["PSA_mass","RELAX_mass"],["PSA_mass","PSA_original"]],
+  "analysis": "Within each cohort and architecture compare generated-source five-class macro-AUC within each denoiser and classifier seed. Family of 28 contrasts: 2 cohorts x 2 architectures x 7 pairs. Report all means and one-sided adjusted lower bounds, tail .05/28, using 20000 crossed denoiser and classifier resamples with a shared stratified validation-row influence perturbation by cohort. A lower bound over -.01 indicates noninferiority, over zero favors the first source. The Q2-minus-Q3 contrast tests timing directly. The Q2/PD in-band comparisons have already been seen. Limited to three generator fits, no independent test promotion.",
+  "replicates": 20000,
+  "bootstrap_seed": 281907
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "New exploratory utility experiment for the candidate samplers in the four-regime breadth study. Fixed before comparing new generative or classification scores. No reserved or test features.",
+  "generator_seeds": [241201,241202,241203],
+  "classifier_seeds": [7101,7202,7303],
+  "architectures": ["part","omnijet"],
+  "regimes_in_order": ["box","e090","e095","e100"],
+  "pipelines": ["uniform_PSA","uniform_PD","uniform_RELAX","uniform_Final","share_PSA","share_PD","share_RELAX","share_Final","bridge_PSA","bridge_PD","bridge_RELAX"],
+  "source_aliases": "Box has no share variant; use the common uniform box arm for share recipes in that regime only. Bridge Final is identically uniform Final. Each mixed training source uses exactly one recipe across regimes with no validation-based choice.",
+  "split": "For each class number the 256 paired attempts within a regime from 0. Assign attempts [64*r,64*r+48) to training and [64*r+48,64*r+64) to source monitoring for regime r in the order above. Thus 192+64 distinct base noise indices per class; none appear across regimes or roles. IDs, masks and donors must match between arms within each regime. Feasible source required on every selected attempt. No refill. Freeze checkpoints before classification evaluation. Exactly three generator fits and three classifier seeds, no optional stopping.",
+  "evaluation": "All physically eligible rows in the new disjoint native validation slice used for the generative breadth experiment, inclusive across retained energy. No thresholds chosen on validation. Predict five-class source-trained macro-AUC on shared rows with all 198 classifier fits. Same source-fitted preprocessing, monitoring, epochs, initialization recipes and CPU pipelines as original utility supplement.",
+  "contrasts": [["uniform_PSA","uniform_PD"],["uniform_PSA","uniform_RELAX"],["uniform_PSA","uniform_Final"],["share_PSA","share_PD"],["share_PSA","share_RELAX"],["share_PSA","share_Final"],["bridge_PSA","bridge_PD"],["bridge_PSA","bridge_RELAX"],["bridge_PSA","uniform_Final"],["bridge_PSA","uniform_PSA"],["share_PSA","uniform_PSA"]],
+  "inferential_scope": "22 comparisons across both classifiers. Report macro-AUC differences and lower simultaneous Bonferroni percentile bounds using 20000 generator/classifier-crossed resamples with shared empirical class-stratified row influences, seed 281953. Noninferior if lower > -0.01; advantage if lower > 0. Three generator levels and a development cohort. Includes classifiers for unmodified PS-A Q3 and every control named, conditional on selected sources being physically admissible. No attribution of an energy-specific effect from this mixture."
+}

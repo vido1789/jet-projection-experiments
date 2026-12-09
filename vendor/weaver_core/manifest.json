@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/hqucms/weaver-core",
+  "commit": "98ca934180416924c82ef0ee3c7140c540fe84a8",
+  "files": {
+    "weaver/nn/model/ParticleTransformer.py": {
+      "url": "https://raw.githubusercontent.com/hqucms/weaver-core/98ca934180416924c82ef0ee3c7140c540fe84a8/weaver/nn/model/ParticleTransformer.py",
+      "sha256": "44979aea4f53e48246eb1ada35be39d504e44f94b9f0bb69b946a79b4d14ae1d",
+      "bytes": 56826
+    },
+    "weaver/utils/logger.py": {
+      "url": "https://raw.githubusercontent.com/hqucms/weaver-core/98ca934180416924c82ef0ee3c7140c540fe84a8/weaver/utils/logger.py",
+      "sha256": "24c7005c16319f82c88c13936dde720e9a3d73930cc6842a4c621513da1ba0eb",
+      "bytes": 2599
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/hqucms/weaver-core/98ca934180416924c82ef0ee3c7140c540fe84a8/LICENSE",
+      "sha256": "363378725d9f4bcbd9ecc5c052baa10fc72b671d60224c61ca3e95d879020164",
+      "bytes": 1066
+    }
+  }
+}

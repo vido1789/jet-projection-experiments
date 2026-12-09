@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/uhh-pd-ml/omnijet_alpha",
+  "commit": "d37673f03a039f0c17a338f55762a87f6ff57d79",
+  "retrieved_utc": "2026-10-03T22:03:14.660677+00:00",
+  "files": {
+    "gabbro/models/gpt_model.py": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/gabbro/models/gpt_model.py",
+      "sha256": "3f0fc46ddf0ddcfa881af2e48513bf2d3b3b5ad11d202b69b42b21ee9bfccc7f"
+    },
+    "gabbro/models/vqvae.py": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/gabbro/models/vqvae.py",
+      "sha256": "1edd299da47502e982473049c521e915811bb5c9bd8b26e818487ca7737ccb53"
+    },
+    "gabbro/models/backbone.py": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/gabbro/models/backbone.py",
+      "sha256": "b50aa0f248c0bdba11375e2db94085836828b23b81dceae50fe6af8d67563219"
+    },
+    "gabbro/models/classifiers.py": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/gabbro/models/classifiers.py",
+      "sha256": "602c89ad113849a28b5a5da855a5a334cd20d5a1eb35f7bd69b1a6aea4d7d6da"
+    },
+    "docker/requirements.txt": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/docker/requirements.txt",
+      "sha256": "dc965762b25f8a2b83ef0ef00b73cc0a1ff89fad455f339663660c8874946419"
+    },
+    "pyproject.toml": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/pyproject.toml",
+      "sha256": "7429b661f92fe85e8d9e6926ef7db16b307129fea64168b1a5bbc55fe596010d"
+    },
+    "gabbro/utils/pylogger.py": {
+      "url": "https://raw.githubusercontent.com/uhh-pd-ml/omnijet_alpha/d37673f03a039f0c17a338f55762a87f6ff57d79/gabbro/utils/pylogger.py",
+      "sha256": "e57502b6d3aae3f7cec89494831c7ec05b0b63a47429d09be6dffcdc4a1ebc3f"
+    }
+  },
+  "license": "No LICENSE/COPYING file or license declaration located in pinned repository tree; no license inferred",
+  "source_cache": ".tools/omnijet_alpha (ignored; fetched from hash-checked official URLs)"
+}

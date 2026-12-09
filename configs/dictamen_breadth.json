@@ -1,0 +1,21 @@
+{
+  "scope": "JetNet30 development transfer with pre-existing trained denoisers. No native test rows. No schedule or candidate selection after generation.",
+  "fits": [241201,241202,241203,271401,271402,271403],
+  "fresh_noise_seed": 273081,
+  "attempts_per_class": 256,
+  "batch_size": 80,
+  "classes": ["g","q","t","w","z"],
+  "regimes": {"box": null,"e090": 0.90,"e095": 0.95,"e100": 1.00},
+  "energy_halfwidth": 0.025,
+  "energy_atol": 2e-8,
+  "quarter_gains": [0,0,0.3,0],
+  "arms": "U, Final, PD, PS-A and current-proposal RELAX. Energy cases cross all projected families with uniform Euclidean simplex and a positive-share retraction. The latter uses T times the normalized positive part of the proposal; if it has zero total positive energy, use the ordinary Euclidean simplex. Both project angular coordinates and padding identically. Box uses a single common projector. Deferred PS-A and RELAX are endpoint-equivalent evaluations of the registered Q3 recurrences.",
+  "conditioning": "Same existing class-only token (0 to 4) from the ten-token network for all regimes and arms. Previous unit-band tokens do not describe shifted targets. Training-mask donors sampled within class and target band for energy; within class for box. Identify training member by native ID. Fresh Gaussian arrays shared across arms and regimes for each fit, class and attempt. No post-generation refill.",
+  "reference": "Fresh development slice of the project native VALIDATION permutation [22048,24096) in each class. Verify native IDs disjoint from test and training before fetching any particles. Prior development rows [0,2048) and [20000,22048) are disjoint. Angles bounded by one, nonnegative transverse momenta, positive total and zero padding. Compare each regime with the physical inclusive or finite-band validation population corresponding to its constraint.",
+  "reference_ordinals": [22048,24096],
+  "scores": "Six shape features and 64 historical per-class directions. Center and scale on unique inclusive fitting rows in that class, shared across all regimes. Coverage radius is median second-neighbor distance of the same standardized training rows. Mass W1 uses unstandardized mass. Full attempt-level denominators for feasibility, duplicates and timing. Shape scores condition on physical output, recording exclusions. For U in energy regimes also report the post-rejection subset and its denominator separately.",
+  "gain": "Within each fit average class distances equally, divide by the corresponding control mean, subtract from one, then average the six fit-level gains. Report individual fit range, winning fit/class counts and complete CSVs. This development comparison holds the reference fixed and reuses training splits; do not infer population significance from the 30 class-fit wins.",
+  "broad_joint_advantage": "For a single projection choice, use the common box result and three energy targets. Both require all PS-A attempts feasible and duplicate-free, a mean joint gain of at least 5 percent against PD in every regime and a positive gain in every fit. For each regime require additionally lower mass accuracy loss than 0.001 and coverage loss no worse than 0.05 in each fit for a joint-plus-marginal/diversity claim. To attribute a broad joint fidelity benefit to lagged feedback rather than final projection or instantaneous relaxation require these same 5 percent/positive-fit criteria against each matched control in every regime. These are descriptive development checks. Report failures and original Q3 decision.",
+  "fixed_budget": "100 NFE per arm, balanced common attempt prefixes; compare wall time per jet and feasible jet and peak CUDA allocated memory. No data-driven exclusions or stopping for benefit. No classifier assessment in this registered generative study.",
+  "units": "Dimensionless retained energy of active massless constituents in jet-relative coordinates."
+}

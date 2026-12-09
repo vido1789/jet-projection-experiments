@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/minyoungg/vqtorch",
+  "commit": "02e60a19bd742c17b0bf3e1925f23796d54cbeac",
+  "retrieved_utc": "2026-10-03T22:03:54.573841+00:00",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/LICENSE",
+      "sha256": "8a5ebad069f9f4f9db387927de8ee25799f154cc57190576bde8f43d636b961a"
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/README.md",
+      "sha256": "37f65f21dd9c32a85e942e916bedc43913f23d54101720362f5421a7ef2a61aa"
+    },
+    "setup.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/setup.py",
+      "sha256": "2cdcbcf4ff5f904236c8749c8bf6069eefffff86172dd98f4487bdf89359e56a"
+    },
+    "vqtorch/__init__.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/__init__.py",
+      "sha256": "336f80af3aef97db76c3909d1b824b9c9821ff9300cd5de4b9f54cb3476fc6f9"
+    },
+    "vqtorch/dists.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/dists.py",
+      "sha256": "3028a7547ee11528c55cddf8db379b322ad24b881c3e6248bbeb48a169c7a14b"
+    },
+    "vqtorch/math_fns.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/math_fns.py",
+      "sha256": "790d17468a5c31cef2b6d153b62ac4e14a824fdab04de45ff795457fee2c6cd2"
+    },
+    "vqtorch/nn/__init__.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/__init__.py",
+      "sha256": "777dd5edadb5b4aeb1243abda9b18b0274991a418c0f2b16025cb4cab00ddeb5"
+    },
+    "vqtorch/nn/affine.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/affine.py",
+      "sha256": "01bd07cf430b9c75ba9d42b1b56e7cac94884f4881c3e75c26d1d9ec290e58f6"
+    },
+    "vqtorch/nn/gvq.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/gvq.py",
+      "sha256": "ddc7da86525f05685c1a999ab48b99862c1500e1373794a20ce50635807d3d1b"
+    },
+    "vqtorch/nn/pool.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/pool.py",
+      "sha256": "3a562c6643d1595273b905e65d2ffb2ae7aedebcb483cf0e9bcbcb907b163249"
+    },
+    "vqtorch/nn/rvq.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/rvq.py",
+      "sha256": "9a46013a223b93678c0de8a7478f98a9d9787a743742f5e494a64e4ed41fafc0"
+    },
+    "vqtorch/nn/utils/__init__.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/utils/__init__.py",
+      "sha256": "bb50f91b1de099685bd57a15ef7b82e9c73b10b40967345459381a24882b0d23"
+    },
+    "vqtorch/nn/utils/init.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/utils/init.py",
+      "sha256": "b147a59a8fec7e3f60da941e977232963b0867cd2d560187719d8fd525b60e13"
+    },
+    "vqtorch/nn/utils/replace.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/utils/replace.py",
+      "sha256": "d7c96b48e0182831061fe28e029259125c4297d6dc4eee95e11e69d4c82e75e8"
+    },
+    "vqtorch/nn/vq.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/vq.py",
+      "sha256": "852a4d3dd28e9adf37f90e6d085a9bd171588553dd23da98ddd55bbdf3ae8a73"
+    },
+    "vqtorch/nn/vq_base.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/nn/vq_base.py",
+      "sha256": "81dfbc33b257b60b3309076f51fbf1c806ed4a2f08fa8f31c071a1b6ddca30e1"
+    },
+    "vqtorch/norms.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/norms.py",
+      "sha256": "0f0e09657a1b5d38931b7d8490188c23f815df921b04f4dfcb4099d2f5601a2f"
+    },
+    "vqtorch/utils.py": {
+      "url": "https://raw.githubusercontent.com/minyoungg/vqtorch/02e60a19bd742c17b0bf3e1925f23796d54cbeac/vqtorch/utils.py",
+      "sha256": "5a7baf2f13812cff01998f980936cf1331a9d7efc10ef4575cb23d4f8dcb2b1d"
+    }
+  },
+  "license": "MIT; see LICENSE"
+}

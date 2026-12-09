@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/jet-universe/particle_transformer",
+  "commit": "2925bdb249e8ef78560cc2b9b651eda3615da8c7",
+  "files": {
+    "networks/example_ParticleTransformer.py": {
+      "url": "https://raw.githubusercontent.com/jet-universe/particle_transformer/2925bdb249e8ef78560cc2b9b651eda3615da8c7/networks/example_ParticleTransformer.py",
+      "sha256": "892f65966758e0ed4633037f03547d35f3d44adbb9d03d43453e19385e4fe8ed",
+      "bytes": 1849
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/jet-universe/particle_transformer/2925bdb249e8ef78560cc2b9b651eda3615da8c7/LICENSE",
+      "sha256": "a1355aab7567d19a87bf1e3dcf9a82d857811eb253d6ba8fdd96a4c91704f67b",
+      "bytes": 1092
+    },
+    "data/JetClass/JetClass_kin.yaml": {
+      "url": "https://raw.githubusercontent.com/jet-universe/particle_transformer/2925bdb249e8ef78560cc2b9b651eda3615da8c7/data/JetClass/JetClass_kin.yaml",
+      "sha256": "bbc4c8ad1d843d23a9865b3ccbff1560ba7a4d0e46a0ae5fd458f15511ab76fb",
+      "bytes": 2607
+    }
+  }
+}

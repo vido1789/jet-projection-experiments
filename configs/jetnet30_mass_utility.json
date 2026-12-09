@@ -1,0 +1,19 @@
+{
+  "scope": "Descriptive utility of the second-quarter uniform PS-A pulse, requested after the original development analysis. Three new denoisers and the already used in-band validation rows. This supplement does not alter the original promotion decision.",
+  "generators": [271401, 271402, 271403],
+  "classifier_seeds": [7101, 7202, 7303],
+  "architectures": ["part", "omnijet"],
+  "candidate": "PSA_mass",
+  "controls": ["PD", "RELAX_mass"],
+  "train_per_class": 256,
+  "monitor_per_class": 64,
+  "sampling": "Use every original attempt, in its archived order. In each class use the first 256 for training and the last 64 for source monitoring, identical across arms. Check paired attempt IDs, native mask-donor IDs, masks and labels. All nine generated pools must satisfy the complete physical and energy contract. No replacement or validation-directed tuning.",
+  "classifiers": "Chapter 11 source-dependent ParT normalizer and 20 epochs. OmniJet tokenizer 80 epochs, autoregressive backbone 20 epochs and classifier 20 epochs. Preserve source-specific checkpoint selection and training-only preprocessing. One CPU thread per fit. Evaluate the completed 54 models on the same 5240 historical development IDs in the retained-energy band.",
+  "validation": "data/processed/jetnet30_fiveclass/validation.npz",
+  "historical_target": "results/ps_gain_20261123/utility/cap30/target.npz",
+  "historical_protocol": "configs/ps_gain_utility_20261123.json",
+  "settings": "configs/improvement_v2_utility_20261111.json",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 271459,
+  "estimand": "Five-class macro one-versus-rest AUC difference between PS-A and each control, averaged over separately crossed generator and classifier seeds. Paired class-stratified row influence and independent level resampling as in Chapter 11. Simultaneous one-sided Bonferroni bounds using 0.05/4 for two architectures and two controls. A lower bound above -0.01 supports noninferiority in this exploratory family, above 0 favors PS-A. Report all four comparisons including failures, costs and probabilities by ID. No reserved features."
+}
